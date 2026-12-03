@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+supabase
+langchain
+langchain-groq
+langchain-openai
+python-pptx
+python-docx
+openpyxl
+pandas
+pillow
+pydantic
