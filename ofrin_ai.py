@@ -15,11 +15,6 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
 
-# Colab Secrets (🔑) se API keys load karna
-os.environ["GROQ_API_KEY"] = userdata.get("GROQ_API_KEY")
-os.environ["OPENROUTER_API_KEY"] = userdata.get("OPENROUTER_API_KEY")
-
-
 # Helper Functions: Groq aur OpenRouter models initialize karne ke liye
 def get_groq_llm(model_name, temp=0.3):
     return ChatGroq(
@@ -904,14 +899,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from supabase import create_client, Client
 
-try:
-    os.environ["GROQ_API_KEY"] = userdata.get("GROQ_API_KEY")
-    os.environ["OPENROUTER_API_KEY"] = userdata.get("OPENROUTER_API_KEY")
-    SUPABASE_URL = userdata.get("SUPABASE_URL")
-    SUPABASE_KEY = userdata.get("SUPABASE_SERVICE_KEY")
-except Exception:
-    SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-    SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_KEY", "")
+SUPABASE_URL = os.getenv("SUPABASE_URL", "")
+SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_KEY", "")
 
 supabase: Optional[Client] = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and SUPABASE_KEY else None
 
