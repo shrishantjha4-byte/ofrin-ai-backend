@@ -8,9 +8,6 @@ Original file is located at
 
 # **LLM INTEGRATION**
 """
-
-!pip install -q langchain langchain-groq langchain-openai pydantic
-
 import os
 from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
@@ -94,7 +91,7 @@ print(test_ofrin_ai("excel", "Create a 5-row monthly budget sample in JSON forma
 
 """# **PPT GENERATOR**"""
 
-!pip install -q python-pptx
+
 
 import json
 import re
@@ -377,7 +374,6 @@ print(f"Presentation successfully generated: {file_path}")
 
 """# **EXCEL GENERATOR**"""
 
-!pip install -q openpyxl pandas pillow
 
 import os
 import json
@@ -596,7 +592,6 @@ print(f"Excel with Bar & Pie charts generated: {excel_file}")
 
 """# **DOCS GENERATOR**"""
 
-!pip install -q python-docx
 
 import json
 import re
@@ -898,7 +893,6 @@ print(f"Word document successfully generated: {doc_file}")
 
 """# **SUPABASE INTEGRATION**"""
 
-!pip install "fastapi[standard]" supabase python-multipart
 
 import os
 import uuid
